@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIA - ระบบสมัครโครงการ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=8Om32aYo6w4yRX0mSJnOB2xVomx4zI3GTvDDHqaCf0iJaoAetcn0V15Iar5KZnvkEEM5WkaYm2jRZH8QAdakqe4SMo1b2O61W-xeyaHRia5frakNSvLH_ZGoAObnVIxXum3Igkggq9bJSolw4BOvRIdQnStdSligPegZiT3P_23icdpekECfx3A7qmdG6GX47TTHG-3fJkVrobOz3fjev1ASF4GjKQSE34rhxLdC9iqfE0XyNIg9eQMDHO-H9uDFOBy0xsCk8C7pZUhr6cdz4A" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jZG4uZGlzY29yZGFwcC5jb20vYXR0YWNobWVudHMvODM0MzA3NDU2MTkyNDc5MjM2LzE1MDEwOTUxODY0NTE5MjI5ODQvcHJvdG90eXBlLmh0bWw_ZXg9NjlmYWQzNTUmaXM9NjlmOTgxZDUmaG09MGM3NzMyODIzYzkzYmU0MzVmMDM4MmEzNTJkNmM4OTUxMDUzYjFmMjk4ZGZiNDMxZjM3ZGJkMmUzOGI2NjVlNyY"/><style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e63946;
+    --accent2: #6c3fc5;
+    --bg: #f7f7f8;
+    --white: #ffffff;
+    --border: #e2e2e8;
+    --text: #1a1a2e;
+    --text-muted: #7a7a8c;
+    --input-bg: #f9f9fb;
+    --success: #2d9d78;
+    --warning: #f4a623;
+    --shadow: 0 2px 16px rgba(26,26,46,0.08);
+    --shadow-lg: 0 8px 40px rgba(26,26,46,0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page { display: none; min-height: 100vh; flex-direction: column; }
+  .page.active { display: flex; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(26,26,46,0.06);
+  }
+  .navbar-logo {
+    background: linear-gradient(135deg, #1a1a2e 0%, #6c3fc5 100%);
+    color: white;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 8px 20px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .navbar-logo:hover { opacity: 0.85; }
+  .navbar-right { display: flex; align-items: center; gap: 16px; position: relative; }
+  .user-avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #6c3fc5, #e63946);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .user-avatar:hover { transform: scale(1.08); box-shadow: 0 4px 12px rgba(108,63,197,0.3); }
+  .user-name { font-weight: 600; font-size: 14px; color: var(--text); }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    min-width: 210px;
+    overflow: hidden;
+    display: none;
+    z-index: 200;
+    animation: dropIn 0.2s ease;
+  }
+  .dropdown-menu.open { display: block; }
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .dropdown-menu .menu-title {
+    padding: 14px 18px 10px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .dropdown-menu a {
+    display: block;
+    padding: 12px 18px;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .dropdown-menu a:hover { background: var(--bg); color: var(--accent2); }
+  .dropdown-menu a.active-link { color: var(--text); font-weight: 600; }
+  .dropdown-menu .menu-sep { height: 1px; background: var(--border); margin: 4px 0; }
+  .dropdown-menu .logout { color: var(--accent); }
+
+  /* ===== CONTAINERS ===== */
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+  .container-sm { max-width: 560px; margin: 0 auto; padding: 60px 24px; }
+  .page-content { flex: 1; }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 40px;
+  }
+  .card-sm { padding: 32px; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { background: #2d2d4a; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,26,46,0.2); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--bg); }
+  .btn-accent {
+    background: var(--accent2);
+    color: white;
+    border-color: var(--accent2);
+  }
+  .btn-accent:hover { background: #5a33a8; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(108,63,197,0.3); }
+  .btn-full { width: 100%; }
+  .btn-lg { padding: 16px 36px; font-size: 17px; border-radius: 10px; }
+  .btn-sm { padding: 8px 18px; font-size: 13px; }
+
+  /* ===== FORM ELEMENTS ===== */
+  .form-group { margin-bottom: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .form-label .req { color: var(--accent); margin-left: 2px; }
+  .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--input-bg);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-control:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(108,63,197,0.1);
+    background: white;
+  }
+  .form-control::placeholder { color: var(--text-muted); }
+  .form-control:disabled {
+    background: #ebebf0;
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+  .input-wrap { position: relative; }
+  .input-wrap .form-control { padding-right: 48px; }
+  .input-icon {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    cursor: pointer; color: var(--text-muted); font-size: 18px;
+    transition: color 0.2s;
+  }
+  .input-icon:hover { color: var(--accent2); }
+  .form-hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+  select.form-control { cursor: pointer; }
+
+  /* ===== CHECKBOX / RADIO ===== */
+  .check-group { display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 10px; }
+  .check-group input[type="checkbox"], .check-group input[type="radio"] {
+    width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent2);
+  }
+  .check-group label { cursor: pointer; font-size: 14px; }
+
+  /* ===== PAGE TITLES ===== */
+  .page-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    margin-top: 28px;
+    color: var(--text);
+  }
+
+  /* ===== LOGIN PAGE ===== */
+  #page-login .login-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f7f7f8 0%, #ece8f7 100%);
+    padding: 40px 24px;
+  }
+  .login-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 520px;
+    border: 1px solid var(--border);
+  }
+  .login-title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  .login-links {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .login-links a { color: var(--text-muted); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .login-links a:hover { color: var(--accent2); }
+  .login-divider {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .login-divider::before, .login-divider::after {
+    content: ''; position: absolute; top: 50%; width: calc(50% - 24px);
+    height: 1px; background: var(--border);
+  }
+  .login-divider::before { left: 0; }
+  .login-divider::after { right: 0; }
+  .sso-btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: white;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; margin-bottom: 12px;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .sso-btn:hover { border-color: var(--accent2); background: var(--bg); transform: translateY(-1px); }
+  .sso-btn .sso-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===== REGISTER PAGE ===== */
+  .register-wrap { min-height: 100vh; background: var(--bg); padding: 60px 24px; }
+
+  /* ===== PROFILE PAGE ===== */
+  .profile-photo {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, #ddd 0%, #ccc 100%);
+    border-radius: 12px;
+    margin: 0 auto 28px;
+    display: flex; align-items: center; justify-content: center;
+    color: #999; font-size: 48px;
+    position: relative;
+  }
+  .profile-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 40px;
+    margin-bottom: 20px;
+  }
+  .profile-info-item .label {
+    font-weight: 700; font-size: 13px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .profile-info-item .value {
+    font-size: 15px; color: var(--text); font-weight: 500;
+  }
+  .profile-info-full { margin-bottom: 20px; }
+  .profile-info-full .label {
+    font-weight: 700; font-size: 13px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .profile-info-full .value { font-size: 15px; color: var(--text); font-weight: 500; }
+  .edit-profile-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: white;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .edit-profile-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--bg); }
+  .profile-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; }
+  .profile-photo-wrap {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, #e0dff5, #d4cdf0);
+    border-radius: 12px;
+    margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; color: #aaa;
+  }
+
+  /* ===== EDIT PROFILE ===== */
+  .edit-photo-wrap {
+    width: 130px; height: 130px;
+    background: linear-gradient(135deg, #e0dff5, #d4cdf0);
+    border-radius: 12px;
+    margin: 0 auto 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; color: #aaa;
+    position: relative;
+    cursor: pointer;
+  }
+  .edit-photo-icon {
+    position: absolute; bottom: 8px; right: 8px;
+    width: 28px; height: 28px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .edit-section-title {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 28px;
+  }
+
+  /* ===== APPLICATION HISTORY ===== */
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .history-table thead th {
+    background: #eef0f8;
+    padding: 13px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    border-bottom: 2px solid var(--border);
+  }
+  .history-table thead th:first-child { border-radius: 8px 0 0 0; }
+  .history-table thead th:last-child { border-radius: 0 8px 0 0; text-align: center; }
+  .history-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .history-table tbody tr:hover { background: #fafafa; }
+  .history-table tbody td { padding: 14px 16px; vertical-align: middle; }
+  .history-table .filter-row td { padding: 8px 16px; }
+  .history-table .filter-row input {
+    width: 100%; padding: 6px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit; font-size: 13px;
+    background: var(--input-bg);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .history-table .filter-row input:focus { border-color: var(--accent2); }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-review { background: #cce5ff; color: #004085; }
+  .status-done { background: #d4edda; color: #155724; }
+  .btn-view {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: #eef0f8;
+    border: none;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin: 0 auto;
+  }
+  .btn-view:hover { background: var(--accent2); color: white; }
+  .pagination {
+    display: flex; align-items: center; justify-content: flex-end;
+    gap: 6px; margin-top: 20px;
+  }
+  .page-btn {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .page-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .results-info { font-size: 14px; font-weight: 600; margin-bottom: 20px; color: var(--text); }
+
+  /* ===== TERMS / PRIVACY ===== */
+  .terms-wrap { background: var(--bg); min-height: 100vh; }
+  .terms-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    padding: 52px 56px;
+    margin: 40px auto;
+    max-width: 820px;
+  }
+  .terms-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 32px;
+  }
+  .terms-body p { margin-bottom: 12px; font-size: 14px; line-height: 1.8; }
+  .terms-body h3 { font-size: 15px; font-weight: 700; margin-top: 24px; margin-bottom: 6px; }
+
+  /* ===== APPLICATION FORM ===== */
+  .form-banner {
+    background: linear-gradient(135deg, #7b2d8b 0%, #c0392b 100%);
+    border-radius: 12px;
+    padding: 24px 28px;
+    color: white;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .form-banner-logo {
+    width: 80px; height: 50px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 12px; color: white; text-align: center;
+    flex-shrink: 0;
+  }
+  .form-banner h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .form-banner p { font-size: 12px; opacity: 0.85; }
+  .section-header {
+    background: linear-gradient(90deg, #7b2d8b, #c0392b);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 20px;
+    margin-top: 28px;
+  }
+  .section-header-blue {
+    background: linear-gradient(90deg, #1a1a2e, #2d2d7a);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 20px;
+    margin-top: 28px;
+  }
+  .file-upload-box {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--input-bg);
+  }
+  .file-upload-box:hover { border-color: var(--accent2); background: #f3f0fd; }
+  .file-upload-box .upload-icon { font-size: 32px; color: var(--text-muted); margin-bottom: 8px; }
+  .file-upload-box p { font-size: 13px; color: var(--text-muted); }
+  .file-upload-box .btn-file {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 22px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .file-upload-box .btn-file:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  .checkbox-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .checkbox-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+  .radio-inline { display: flex; gap: 16px; flex-wrap: wrap; }
+  .radio-inline label {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px;
+  }
+  .radio-inline input { accent-color: var(--accent2); }
+
+  .form-action-bar {
+    display: flex; justify-content: flex-end; gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== NOTIFICATION ===== */
+  .toast {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: var(--primary);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 9999;
+    animation: slideUp 0.3s ease;
+  }
+  .toast.show { display: block; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== BREADCRUMB ===== */
+  .breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+  .breadcrumb a { color: var(--accent2); text-decoration: none; cursor: pointer; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .navbar { padding: 0 16px; }
+    .form-row { grid-template-columns: 1fr; }
+    .profile-info-grid { grid-template-columns: 1fr; }
+    .card { padding: 24px; }
+    .login-card { padding: 32px 24px; }
+    .terms-card { padding: 32px 24px; }
+    .checkbox-grid { grid-template-columns: repeat(2, 1fr); }
+    .page-title { font-size: 24px; }
+    .history-table { font-size: 12px; }
+    .history-table thead th, .history-table tbody td { padding: 10px 10px; }
+    .profile-header { flex-direction: column; gap: 16px; align-items: center; }
+  }
+  @media (max-width: 480px) {
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .radio-inline { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="page-login" class="page active">
+  <div class="login-hero">
+    <div class="login-card">
+      <div class="login-title">เข้าสู่ระบบ</div>
+      <div class="form-group">
+        <label class="form-label">บัญชีผู้ใช้งาน/บัตรประชาชน/อีเมล</label>
+        <input type="text" class="form-control" placeholder="บัญชีผู้ใช้งาน/บัตรประชาชน/อีเมล">
+      </div>
+      <div class="form-group">
+        <label class="form-label">รหัสผ่าน</label>
+        <div class="input-wrap">
+          <input type="password" class="form-control" id="login-pw" placeholder="••••••••••••••••••">
+          <span class="input-icon" onclick="togglePw('login-pw',this)">👁</span>
+        </div>
+      </div>
+      <div class="login-links">
+        <a onclick="showPage('page-forgot-password')">ลืมรหัสผ่าน?</a>
+        <a onclick="showPage('page-register')">ลงทะเบียน</a>
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <div class="login-divider">หรือ</div>
+      <button class="sso-btn">
+        <span class="sso-dot" style="background:#e63946"></span>
+        เข้าสู่ระบบด้วย NIA SSO
+      </button>
+      <button class="sso-btn">
+        <span class="sso-dot" style="background:#f4a623"></span>
+        เข้าสู่ระบบด้วย SME One ID
+      </button>
+      <button class="sso-btn">
+        <span class="sso-dot" style="background:#2d9d78"></span>
+        เข้าสู่ระบบด้วย ThaiD
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER PAGE ===== -->
+<div id="page-register" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+  </nav>
+  <div class="page-content">
+    <div style="background:var(--bg); min-height:calc(100vh - 64px); padding:40px 24px;">
+      <div class="card" style="max-width:680px; margin:0 auto;">
+        <h1 style="text-align:center; font-size:30px; font-weight:800; margin-bottom:32px;">ลงทะเบียน</h1>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ชื่อ<span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="ชื่อ">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">นามสกุล <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="นามสกุล">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">เลขบัตรประชาชน<span class="req">*</span></label>
+          <input type="text" class="form-control" placeholder="เลขบัตรประชาชน">
+        </div>
+        <div class="form-group">
+          <label class="form-label">อีเมล<span class="req">*</span></label>
+          <input type="email" class="form-control" placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ชื่อหน่วยงาน องค์กรหรือบริษัท<span class="req">*</span></label>
+          <input type="text" class="form-control" placeholder="หน่วยงานภายใน">
+        </div>
+        <div class="form-group">
+          <label class="form-label">รหัสผ่าน<span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="password" class="form-control" id="reg-pw" placeholder="••••••••••••••••••">
+            <span class="input-icon" onclick="togglePw('reg-pw',this)">👁</span>
+          </div>
+          <p class="form-hint">รหัสผ่านของคุณต้องมีความยาว 8-16 ตัวอักษร<br>มีทั้งตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก ตัวเลข และอักขระพิเศษ</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ยืนยันรหัสผ่าน<span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="password" class="form-control" id="reg-pw2" placeholder="••••••••••••••••••">
+            <span class="input-icon" onclick="togglePw('reg-pw2',this)">👁</span>
+          </div>
+        </div>
+        <div style="text-align:center; margin: 24px 0 8px;">
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">กรุณายืนยันว่าเป็นบุคคล</p>
+          <div style="display:inline-flex; align-items:center; gap:10px; border:1.5px solid var(--border); padding:12px 24px; border-radius:8px; background:var(--input-bg);">
+            <input type="checkbox" id="captcha" style="width:18px;height:18px;accent-color:var(--accent2);">
+            <label for="captcha" style="font-size:14px; cursor:pointer;">I'm not a robot</label>
+          </div>
+        </div>
+        <div style="margin: 20px 0;">
+          <div class="check-group">
+            <input type="checkbox" id="terms1">
+            <label for="terms1">ยอมรับ <a onclick="showPage('page-terms-of-use')" style="color:var(--accent2);cursor:pointer;">นโยบายและเงื่อนไขการใช้งานเว็บไซต์</a></label>
+          </div>
+          <div class="check-group">
+            <input type="checkbox" id="terms2">
+            <label for="terms2">ยอมรับ <a onclick="showPage('page-privacy')" style="color:var(--accent2);cursor:pointer;">นโยบายและเงื่อนไขคุ้มครองข้อมูลส่วนบุคคล</a></label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doRegister()">ลงทะเบียน</button>
+        <p style="text-align:center; margin-top:16px; font-size:13px; color:var(--text-muted);">
+          มีบัญชีแล้ว? <a onclick="showPage('page-login')" style="color:var(--accent2);cursor:pointer;font-weight:600;">เข้าสู่ระบบ</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MY PROFILE PAGE ===== -->
+<div id="page-profile" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+    <div class="navbar-right">
+      <span class="user-name">Monica</span>
+      <div class="user-avatar" onclick="toggleDropdown('dropdown-profile')">M</div>
+      <div class="dropdown-menu" id="dropdown-profile">
+        <div class="menu-title">Monica</div>
+        <a class="active-link" onclick="nav('page-profile')">ข้อมูผู้ใช้งาน</a>
+        <a onclick="nav('page-history')">ประวัติรายการสมัครเข้าร่วมโครงการ</a>
+        <div class="menu-sep"></div>
+        <a class="logout" onclick="showPage('page-login')">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <div class="page-content" style="background:var(--bg); padding:40px 24px;">
+    <div class="card" style="max-width:780px; margin:0 auto;">
+      <div class="profile-header">
+        <h1 class="page-title" style="margin-bottom:0;">ข้อมูลผู้ใช้งาน</h1>
+        <button class="edit-profile-btn" onclick="showPage('page-edit-profile')">✏️ Edit Profile</button>
+      </div>
+      <div style="text-align:center;">
+        <div class="profile-photo-wrap">👤</div>
+      </div>
+      <div class="profile-info-grid">
+        <div class="profile-info-item">
+          <div class="label">ชื่อจริง</div>
+          <div class="value">นายแสนดี</div>
+        </div>
+        <div class="profile-info-item">
+          <div class="label">นามสกุล</div>
+          <div class="value">รักดี</div>
+        </div>
+      </div>
+      <div class="profile-info-full">
+        <div class="label">ที่อยู่</div>
+        <div class="value">155/27 หมู่ 1 ตำบลสันผักหวาน อำเภอหางดง จังหวัดเชียงใหม่ 50300</div>
+      </div>
+      <div class="profile-info-grid">
+        <div class="profile-info-item">
+          <div class="label">เลขบัตรประชาชน</div>
+          <div class="value">15099xxxxxxx45</div>
+        </div>
+        <div class="profile-info-item">
+          <div class="label">อีเมล</div>
+          <div class="value">sandee@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EDIT PROFILE PAGE ===== -->
+<div id="page-edit-profile" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+    <div class="navbar-right">
+      <span class="user-name">Monica</span>
+      <div class="user-avatar" onclick="toggleDropdown('dropdown-edit')">M</div>
+      <div class="dropdown-menu" id="dropdown-edit">
+        <div class="menu-title">Monica</div>
+        <a onclick="nav('page-profile')">ข้อมูผู้ใช้งาน</a>
+        <a onclick="nav('page-history')">ประวัติรายการสมัครเข้าร่วมโครงการ</a>
+        <div class="menu-sep"></div>
+        <a class="logout" onclick="showPage('page-login')">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <div class="page-content" style="background:var(--bg); padding:40px 24px;">
+    <div class="card" style="max-width:780px; margin:0 auto;">
+      <h1 class="edit-section-title">แก้ไขข้อมูลผู้ใช้งาน</h1>
+      <div style="text-align:center;">
+        <div class="edit-photo-wrap">
+          👤
+          <div class="edit-photo-icon">✏️</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">ชื่อจริง</label>
+          <input type="text" class="form-control" value="แสนดี">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">นามสกุล</label>
+          <input type="text" class="form-control" value="รักดี">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ชื่อหน่วยงาน องค์กรหรือบริษัท</label>
+        <input type="text" class="form-control" value="-">
+      </div>
+      <div class="form-group">
+        <label class="form-label">เลขบัตรประชาชน</label>
+        <input type="text" class="form-control" value="15066014889745" disabled>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ที่อยู่ (บ้านเลขที่/หมู่/ซอย/ถนน)</label>
+        <input type="text" class="form-control" placeholder="">
+      </div>
+      <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr auto;">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">จังหวัด</label>
+          <select class="form-control">
+            <option value="">เลือก</option>
+            <option>เชียงใหม่</option>
+            <option>กรุงเทพมหานคร</option>
+            <option>เชียงราย</option>
+            <option>ภูเก็ต</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">อำเภอ/เขต</label>
+          <select class="form-control">
+            <option value="">เลือก</option>
+            <option>หางดง</option>
+            <option>เมือง</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">ตำบล/แขวง</label>
+          <select class="form-control">
+            <option value="">เลือก</option>
+            <option>สันผักหวาน</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">รหัสไปรษณีย์</label>
+          <input type="text" class="form-control" style="width:100px;" placeholder="">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">อีเมล</label>
+        <input type="email" class="form-control" value="sandee@gmail.com" disabled>
+      </div>
+      <h2 style="font-size:22px; font-weight:800; margin:32px 0 20px;">เปลี่ยนรหัสผ่าน</h2>
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">รหัสผ่าน</label>
+          <input type="password" class="form-control" placeholder="••••••••••">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">ยืนยันรหัสผ่าน</label>
+          <input type="password" class="form-control" placeholder="••••••••••">
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:32px;">
+        <button class="btn btn-outline" onclick="showPage('page-profile')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="doSaveProfile()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTORY PAGE ===== -->
+<div id="page-history" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+    <div class="navbar-right">
+      <span class="user-name">Monica</span>
+      <div class="user-avatar" onclick="toggleDropdown('dropdown-history')">M</div>
+      <div class="dropdown-menu" id="dropdown-history">
+        <div class="menu-title">Monica</div>
+        <a onclick="nav('page-profile')">ข้อมูผู้ใช้งาน</a>
+        <a class="active-link" onclick="nav('page-history')">ประวัติรายการสมัครเข้าร่วมโครงการ</a>
+        <div class="menu-sep"></div>
+        <a class="logout" onclick="showPage('page-login')">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <div class="page-content" style="background:var(--bg); padding:40px 24px;">
+    <div style="max-width:1000px; margin:0 auto;">
+      <h1 class="page-title">ประวัติการสมัครเข้าร่วมโครงการ</h1>
+      <p class="results-info">แสดง 1 ถึง 5 จาก 10 ผลลัพธ์</p>
+      <div style="overflow-x:auto;">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th style="width:70px;">ลำดับ</th>
+              <th>ชื่อโครงการ</th>
+              <th style="width:200px;">สถานะคำขอ</th>
+              <th style="width:140px;">วันที่เข้าร่วม</th>
+              <th style="width:90px;">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="filter-row">
+              <td>#</td>
+              <td><input type="text" placeholder="ค้นหาโครงการ..."></td>
+              <td><input type="text" placeholder="ค้นหาสถานะ..."></td>
+              <td><input type="text" placeholder="วันที่..."></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;font-weight:600;">1</td>
+              <td>โครงการ Bangkok City Lab เฟ้นหา Startup ด้าน Urban Living S...</td>
+              <td><span class="status-badge status-pending">รอดำเนินการพิจารณา</span></td>
+              <td>02-02-2025</td>
+              <td style="text-align:center;"><button class="btn-view" onclick="showPage('page-application-form')">👁</button></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;font-weight:600;">2</td>
+              <td>EEC Tech2Industry Sandbox</td>
+              <td><span class="status-badge status-done">เสร็จสิ้น</span></td>
+              <td>02-02-2025</td>
+              <td style="text-align:center;"><button class="btn-view" onclick="showPage('page-application-form')">👁</button></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;font-weight:600;">3</td>
+              <td>แบบฟอร์มสมัครกิจกรรมการแข่งขันสุดยอดแบรนด์ธุรกิจนวัตกรรม...</td>
+              <td><span class="status-badge status-review">อยู่ระหว่างการพิจารณา</span></td>
+              <td>02-02-2025</td>
+              <td style="text-align:center;"><button class="btn-view" onclick="showPage('page-application-form')">👁</button></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;font-weight:600;">4</td>
+              <td>แบบฟอร์มสมัครโครงการสุดยอดธุรกิจนวัตกรรมประเทศไทย รอบฐ...</td>
+              <td><span class="status-badge status-pending">รอดำเนินการพิจารณา</span></td>
+              <td>02-02-2025</td>
+              <td style="text-align:center;"><button class="btn-view" onclick="showPage('page-application-form')">👁</button></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;font-weight:600;">5</td>
+              <td>แบบฟอร์มสมัครกิจกรรมสร้างเครือข่ายนวัตกรรุ่นใหม่และผู้สนับสนุ...</td>
+              <td><span class="status-badge status-pending">รอดำเนินการพิจารณา</span></td>
+              <td>02-02-2025</td>
+              <td style="text-align:center;"><button class="btn-view" onclick="showPage('page-application-form')">👁</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn">1</button>
+        <button class="page-btn active">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">…</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APPLICATION FORM PAGE ===== -->
+<div id="page-application-form" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+    <div class="navbar-right">
+      <span class="user-name">Monica</span>
+      <div class="user-avatar" onclick="toggleDropdown('dropdown-form')">M</div>
+      <div class="dropdown-menu" id="dropdown-form">
+        <div class="menu-title">Monica</div>
+        <a onclick="nav('page-profile')">ข้อมูผู้ใช้งาน</a>
+        <a onclick="nav('page-history')">ประวัติรายการสมัครเข้าร่วมโครงการ</a>
+        <div class="menu-sep"></div>
+        <a class="logout" onclick="showPage('page-login')">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <div class="page-content" style="background:var(--bg); padding:32px 24px;">
+    <div style="max-width:780px; margin:0 auto;">
+      <div class="breadcrumb">
+        <a onclick="showPage('page-history')">ประวัติการสมัคร</a> › ใบสมัครโครงการ SME to IBE
+      </div>
+      <div class="card">
+        <div class="form-banner">
+          <div class="form-banner-logo">SME<br>to IBE</div>
+          <div>
+            <h2>ใบสมัครเข้าร่วมการอบรมหลักสูตร SME to IBE: Playground for Green</h2>
+            <p>หลักสูตรเพิ่มพื้นความสามารถพื้นประกอบการฐานนวัตกรรม สู่ความยั่งยืน</p>
+          </div>
+        </div>
+
+        <div class="section-header">ข้อมูลส่วนตัว</div>
+        <div class="form-row" style="grid-template-columns: 120px 1fr 1fr; margin-bottom:16px;">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">คำนำหน้า<span class="req">*</span></label>
+            <select class="form-control">
+              <option>นาย</option>
+              <option>นาง</option>
+              <option>นางสาว</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ชื่อ (ภาษาไทย)<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">นามสกุล (ภาษาไทย)<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ชื่อ (ภาษาอังกฤษ)<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">นามสกุล (ภาษาอังกฤษ)<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">หมายเลขบัตรประชาชน<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">อีเมล<span class="req">*</span></label>
+            <input type="email" class="form-control">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">หมายเลขโทรศัพท์<span class="req">*</span></label>
+            <input type="tel" class="form-control">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ตำแหน่งงานในองค์กร<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+        </div>
+
+        <div class="section-header">ข้อมูลองค์กร</div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ชื่อธุรกิจ/ชื่อนิติบุคคล<span class="req">*</span></label>
+            <div class="radio-inline">
+              <label><input type="radio" name="biz_type" checked> บุคคลธรรมดา</label>
+              <label><input type="radio" name="biz_type"> นิติบุคคล</label>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ชื่อกิจการ/บริษัท/หน่วยงาน (ภาษาไทย)<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">ที่ตั้ง (บ้านเลขที่/หมู่/ซอย/ถนน)<span class="req">*</span></label>
+            <input type="text" class="form-control">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">จังหวัด<span class="req">*</span></label>
+            <select class="form-control">
+              <option value="">เลือกจังหวัด</option>
+              <option>เชียงใหม่</option>
+              <option>กรุงเทพมหานคร</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">อำเภอ/แขวง<span class="req">*</span></label>
+            <select class="form-control"><option value="">เลือก</option></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">รหัสไปรษณีย์</label>
+            <input type="text" class="form-control">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">หมายเลขโทรศัพท์<span class="req">*</span></label>
+          <input type="tel" class="form-control" style="max-width:280px;">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ประเภทธุรกิจ<span class="req">*</span></label>
+          <div class="checkbox-grid">
+            <div class="check-group"><input type="checkbox" id="biz1"><label for="biz1">อาหารและเครื่องดื่ม</label></div>
+            <div class="check-group"><input type="checkbox" id="biz2"><label for="biz2">เสื้อผ้าเครื่องแต่งกาย</label></div>
+            <div class="check-group"><input type="checkbox" id="biz3"><label for="biz3">การท่องเที่ยว</label></div>
+            <div class="check-group"><input type="checkbox" id="biz4"><label for="biz4">สุขภาพ/ความงาม</label></div>
+            <div class="check-group"><input type="checkbox" id="biz5"><label for="biz5">เกษตรไลฟ์</label></div>
+            <div class="check-group"><input type="checkbox" id="biz6"><label for="biz6">โลจิสติกส์</label></div>
+            <div class="check-group"><input type="checkbox" id="biz7"><label for="biz7">ยา/เวชภัณฑ์</label></div>
+            <div class="check-group"><input type="checkbox" id="biz8"><label for="biz8">อิน</label></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">รูปแบบธุรกิจ (ลักษณะการดำเนินธุรกิจ)<span class="req">*</span></label>
+          <div class="checkbox-grid">
+            <div class="check-group"><input type="checkbox" id="model1"><label for="model1">Business to Customer (B2C)</label></div>
+            <div class="check-group"><input type="checkbox" id="model2"><label for="model2">Business to Business (B2B)</label></div>
+            <div class="check-group"><input type="checkbox" id="model3"><label for="model3">Business to Government (B2G)</label></div>
+            <div class="check-group"><input type="checkbox" id="model4"><label for="model4">อื่นๆ</label></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">สถานะกิจการ / นิติบุคคล<span class="req">*</span></label>
+          <div class="radio-inline">
+            <label><input type="radio" name="status"> จดทะเบียน</label>
+            <label><input type="radio" name="status"> บุคคล</label>
+            <label><input type="radio" name="status"> อยู่ระหว่างจัดตั้ง</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ทุนจดทะเบียน (บาท)<span class="req">*</span></label>
+          <div class="radio-inline">
+            <label><input type="radio" name="capital"> ต่ำกว่า 1 ล้านบาท</label>
+            <label><input type="radio" name="capital"> 1,000,001 - 3,000,000 บาท</label>
+            <label><input type="radio" name="capital"> 3 ล้านบาทขึ้นไป</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">รายได้ประกอบกิจการ (ปีที่แล้ว)<span class="req">*</span></label>
+          <div class="radio-inline">
+            <label><input type="radio" name="revenue" checked> น้อยกว่า 250,000 บาท</label>
+            <label><input type="radio" name="revenue"> 250,000 - 500,000 บาท</label>
+            <label><input type="radio" name="revenue"> อื่นๆ</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">จำนวนพนักงาน (คน)<span class="req">*</span></label>
+          <div class="radio-inline">
+            <label><input type="radio" name="employee"> ต่ำกว่า 10 คน</label>
+            <label><input type="radio" name="employee"> 10 - 20 คน</label>
+            <label><input type="radio" name="employee"> 21 - 50 คน</label>
+            <label><input type="radio" name="employee"> 51-100 คน</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ท่านเป็นสมาชิกหน่วยงานในเครือข่ายสนับสนุนนวัตกรรม<span class="req">*</span></label>
+          <div class="checkbox-grid">
+            <div class="check-group"><input type="checkbox" id="net1"><label for="net1">สมาคมอุตสาหกรรมซอฟต์แวร์</label></div>
+            <div class="check-group"><input type="checkbox" id="net2"><label for="net2">สำนักงานส่งเสริมวิสาหกิจขนาดกลางและย่อม (สมอ)</label></div>
+            <div class="check-group"><input type="checkbox" id="net3"><label for="net3">สำนักงานนวัตกรรมแห่งชาติ (NIA)</label></div>
+            <div class="check-group"><input type="checkbox" id="net4"><label for="net4">ไม่เป็นสมาชิก</label></div>
+            <div class="check-group"><input type="checkbox" id="net5"><label for="net5">อื่นๆ</label></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Company Profile (Link)</label>
+          <input type="url" class="form-control" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Company Profile</label>
+          <div class="file-upload-box">
+            <div class="upload-icon">📎</div>
+            <p>Upload a file</p>
+            <p style="font-size:11px; margin-top:4px;">Upload 1 supported File: PDF or document Max 10 Mb.</p>
+            <div class="btn-file">Select file here</div>
+          </div>
+        </div>
+
+        <div class="section-header-blue">ความคาดหวังที่ท่านจะได้รับจากการอบรมครั้งนี้</div>
+        <div class="form-group">
+          <label class="form-label">ท่านรู้จักโครงการนี้ผ่านช่องทางใด<span class="req">*</span></label>
+          <div class="checkbox-grid">
+            <div class="check-group"><input type="checkbox" id="ch1"><label for="ch1">เว็บไซต์ / Facebook</label></div>
+            <div class="check-group"><input type="checkbox" id="ch2"><label for="ch2">เพื่อนหรือเพื่อนร่วมงาน</label></div>
+            <div class="check-group"><input type="checkbox" id="ch3"><label for="ch3">การแนะนำจากผู้อื่น</label></div>
+            <div class="check-group"><input type="checkbox" id="ch4"><label for="ch4">อื่นๆ</label></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ความคาดหวังที่ท่านจะได้รับจากการอบรมครั้งนี้</label>
+          <textarea class="form-control" rows="4" placeholder="กรอกความคาดหวัง..."></textarea>
+        </div>
+
+        <div class="form-action-bar">
+          <button class="btn btn-outline" onclick="showPage('page-history')">ยกเลิก</button>
+          <button class="btn btn-primary" onclick="doSubmitForm()">ส่งข้อมูล</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRIVACY POLICY PAGE ===== -->
+<div id="page-privacy" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+  </nav>
+  <div class="page-content terms-wrap">
+    <div style="padding:0 24px;">
+      <div class="terms-card">
+        <h1 class="terms-title">นโยบายและเงื่อนไขคุ้มครองข้อมูลส่วนบุคคล</h1>
+        <div class="terms-body">
+          <p>เนื่องจาก สำนักงานนวัตกรรมแห่งชาติ ("สำนักงาน")<br>
+          เคารพและให้ความสำคัญในสิทธิความเป็นส่วนตัวและการคุ้มครองข้อมูลส่วนบุคคลของเจ้าของข้อมูลส่วนบุคคล ซึ่งในที่นี้คือวิทยากร นักลงทุน และผู้สมัครเข้าร่วมอบรมและกิจกรรมของสำนักงาน อันเป็นสิทธิขั้นพื้นฐานในความเป็นส่วนตัวของบุคคล</p>
+          <p>โดยเจ้าของข้อมูลส่วนบุคคลย่อม มีความประสงค์ที่จะให้ข้อมูลของตนได้รับการดูแลให้มีความมั่นคงปลอดภัย</p>
+          <p>ประกอบกับกฎหมายมาว่าด้วยการคุ้มครองข้อมูลส่วนบุคคลได้กำหนด หลักเกณฑ์มาตรการในการกำกับดูแลการให้ความคุ้มครองข้อมูลส่วนบุคคลที่เกี่ยวกับการเก็บรวบรวม การใช้ การเปิดเผยข้อมูลส่วนบุคคล และสิทธิต่างๆ ของเจ้าของข้อมูลส่วนบุคคล สำนักงานจึงได้จัดทำนโยบายฉบับนี้ขึ้นเพื่อเป็นหลักในการคุ้มครองข้อมูลส่วนบุคคลของเจ้าของข้อมูลส่วนบุคคล ดังมีข้อความต่อไปนี้</p>
+          <p>ในนโยบายความเป็นส่วนตัวฉบับนี้ คำหรือข้อความสามารถนิยามได้ดังนี้</p>
+          <h3>กฎหมายคุ้มครองข้อมูลส่วนบุคคล</h3>
+          <p>พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และที่จะมีการแก้ไขเพิ่มเติม รวมถึงกฎ ระเบียบ และคำสั่งที่เกี่ยวข้อง</p>
+          <h3>ข้อมูลส่วนบุคคล</h3>
+          <p>ข้อมูลเกี่ยวกับบุคคลซึ่งทำให้สามารถระบุตัวบุคคลนั้นได้ไม่ว่าทางตรงหรือทางอ้อม แต่ไม่รวมถึงข้อมูลของผู้ถึงแก่กรรมโดยเฉพาะ</p>
+          <h3>คู่สัญญา</h3>
+          <p>คู่ค้า ผู้ร่วมงาน ซัพพลายเออร์ หรือบุคคลอื่นใดที่ทำสัญญากับสำนักงาน ซึ่งเป็นพันธมิตรของสำนักงาน หรือทำงานร่วมกับสำนักงาน</p>
+          <h3>เจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล</h3>
+          <p>เจ้าหน้าที่ซึ่งได้รับการแต่งตั้งโดยผู้ควบคุมข้อมูลส่วนบุคคลเพื่อให้ทำหน้าที่เป็นเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</p>
+          <h3>สำนักงาน</h3>
+          <p>สำนักงานนวัตกรรมแห่งชาติ</p>
+          <h3>บุคคลภายนอก</h3>
+          <p>บุคคลภายนอกสำนักงานซึ่งเป็นบุคคลธรรมดา และมีความสัมพันธ์โดยตรงหรือโดยอ้อมกับสำนักงาน รวมถึงการใช้บริการเว็บไซต์หรือผลิตภัณฑ์ หรือบริการอื่น ๆ ของสำนักงาน</p>
+          <h3>ผู้ควบคุมข้อมูลส่วนบุคคล</h3>
+          <p>สำนักงานซึ่งมีอำนาจตัดสินใจเกี่ยวกับการเก็บรวบรวม ใช้ หรือเปิดเผยข้อมูลส่วนบุคคลนั้น ๆ ซึ่งสำนักงานได้รับข้อมูลส่วนบุคคลจากบุคคลภายนอก ผู้ร้เหมา หรือคู่สัญญา หรือต้องทำหรือปฏิบัติตามสัญญากับบุคคลดังกล่าว</p>
+          <h3>ผู้ประมวลผลข้อมูลส่วนบุคคล</h3>
+          <p>บุคคลหรือนิติบุคคลซึ่งดำเนินการเกี่ยวกับการเก็บรวบรวม ใช้ หรือเปิดเผยข้อมูลส่วนบุคคลตามคำสั่งหรือในนามผู้ควบคุมข้อมูลส่วนบุคคล</p>
+          <h3>เว็บไซต์</h3>
+          <p>เว็บไซต์ ซึ่งสำนักงานนวัตกรรมแห่งชาติ เป็นเจ้าของหรือให้บริการแต่ละกรณี</p>
+        </div>
+        <div style="text-align:center; margin-top:32px;">
+          <button class="btn btn-outline" onclick="history.back(); window.goBack()">← ย้อนกลับ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TERMS OF USE PAGE ===== -->
+<div id="page-terms-of-use" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+  </nav>
+  <div class="page-content terms-wrap">
+    <div style="padding:0 24px;">
+      <div class="terms-card">
+        <h1 class="terms-title">นโยบายและเงื่อนไขการใช้งานเว็บไซต์</h1>
+        <div class="terms-body">
+          <p>เนื่องจาก สำนักงานนวัตกรรมแห่งชาติ ("สำนักงาน")<br>
+          เคารพและให้ความสำคัญในสิทธิความเป็นส่วนตัวและการคุ้มครองข้อมูลส่วนบุคคล ซึ่งในที่นี้คือวิทยากร นักลงทุน และผู้สมัครเข้าร่วมอบรมและกิจกรรมของสำนักงาน</p>
+          <p>โดยเจ้าของข้อมูลส่วนบุคคลย่อม มีความประสงค์ที่จะให้ข้อมูลของตนได้รับการดูแลให้มีความมั่นคงปลอดภัย</p>
+          <h3>กฎหมายคุ้มครองข้อมูลส่วนบุคคล</h3>
+          <p>พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และที่จะมีการแก้ไขเพิ่มเติม รวมถึงกฎ ระเบียบ และคำสั่งที่เกี่ยวข้อง</p>
+          <h3>ข้อมูลส่วนบุคคล</h3>
+          <p>ข้อมูลเกี่ยวกับบุคคลซึ่งทำให้สามารถระบุตัวบุคคลนั้นได้ไม่ว่าทางตรงหรือทางอ้อม แต่ไม่รวมถึงข้อมูลของผู้ถึงแก่กรรมโดยเฉพาะ</p>
+          <h3>คู่สัญญา</h3>
+          <p>คู่ค้า ผู้ร่วมงาน ซัพพลายเออร์ หรือบุคคลอื่นใดที่ทำสัญญากับสำนักงาน ซึ่งเป็นพันธมิตรของสำนักงาน หรือทำงานร่วมกับสำนักงาน</p>
+          <h3>เว็บไซต์</h3>
+          <p>เว็บไซต์ ซึ่งสำนักงานนวัตกรรมแห่งชาติ เป็นเจ้าของหรือให้บริการแต่ละกรณี</p>
+        </div>
+        <div style="text-align:center; margin-top:32px;">
+          <button class="btn btn-outline" onclick="goBack()">← ย้อนกลับ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FORGOT PASSWORD PAGE ===== -->
+<div id="page-forgot-password" class="page">
+  <nav class="navbar">
+    <div class="navbar-logo" onclick="showPage('page-login')">NIA</div>
+  </nav>
+  <div class="page-content" style="background:linear-gradient(135deg, #f7f7f8 0%, #ece8f7 100%); min-height:calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:40px 24px;">
+    <div class="login-card" style="max-width:480px;">
+      <div style="text-align:center; margin-bottom:28px;">
+        <div style="width:64px; height:64px; background:linear-gradient(135deg, #ece8f7, #d4cdf0); border-radius:16px; display:inline-flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:16px;">🔑</div>
+        <h1 class="login-title" style="font-size:28px; margin-bottom:8px;">ลืมรหัสผ่าน</h1>
+        <p style="font-size:14px; color:var(--text-muted); line-height:1.6;">กรุณากรอกอีเมลที่ใช้ลงทะเบียน<br>ระบบจะส่งลิงก์สำหรับรีเซ็ตรหัสผ่านไปให้</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">อีเมล<span class="req">*</span></label>
+        <input type="email" class="form-control" id="forgot-email" placeholder="name@example.com">
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" style="margin-top:8px;" onclick="doForgotPassword()">ส่งลิงก์รีเซ็ตรหัสผ่าน</button>
+      <div style="text-align:center; margin-top:20px;">
+        <a onclick="showPage('page-login')" style="font-size:14px; color:var(--text-muted); cursor:pointer; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--accent2)'" onmouseout="this.style.color='var(--text-muted)'">← กลับไปหน้าเข้าสู่ระบบ</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div id="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(26,26,46,0.45); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(3px);">
+  <div id="modal-box" style="background:white; border-radius:20px; padding:44px 40px; max-width:420px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(26,26,46,0.2); transform:scale(0.9); opacity:0; transition:all 0.25s ease;">
+    <div style="width:72px; height:72px; background:linear-gradient(135deg, #d4edda, #a8d5b5); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:20px;">✅</div>
+    <h2 style="font-size:22px; font-weight:800; margin-bottom:12px; color:var(--text);">ส่งอีเมลสำเร็จ!</h2>
+    <p style="font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:28px;">ระบบได้ส่งลิงก์สำหรับรีเซ็ตรหัสผ่านไปยังอีเมล<br><strong id="modal-email" style="color:var(--accent2);">-</strong><br>แล้ว กรุณาตรวจสอบกล่องจดหมายของคุณ</p>
+    <button class="btn btn-primary btn-full" onclick="closeModalAndGoLogin()" style="font-size:15px; padding:14px;">กลับไปหน้าเข้าสู่ระบบ</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let prevPage = 'page-login';
+  let currentPage = 'page-login';
+
+  function showPage(id) {
+    prevPage = currentPage;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) { target.classList.add('active'); currentPage = id; }
+    // close all dropdowns
+    document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('open'));
+    window.scrollTo(0, 0);
+  }
+
+  function nav(id) {
+    showPage(id);
+  }
+
+  function goBack() {
+    showPage(prevPage);
+  }
+
+  function toggleDropdown(id) {
+    const menu = document.getElementById(id);
+    const isOpen = menu.classList.contains('open');
+    document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('open'));
+    if (!isOpen) menu.classList.add('open');
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.navbar-right')) {
+      document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('open'));
+    }
+  });
+
+  function togglePw(id, icon) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') { input.type = 'text'; icon.textContent = '🙈'; }
+    else { input.type = 'password'; icon.textContent = '👁'; }
+  }
+
+  function showToast(msg, duration = 2500) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), duration);
+  }
+
+  function doLogin() {
+    showToast('✅ เข้าสู่ระบบสำเร็จ');
+    setTimeout(() => showPage('page-profile'), 800);
+  }
+
+  function doRegister() {
+    showToast('✅ ลงทะเบียนสำเร็จ กรุณาเข้าสู่ระบบ');
+    setTimeout(() => showPage('page-login'), 1200);
+  }
+
+  function doSaveProfile() {
+    showToast('✅ บันทึกข้อมูลเรียบร้อย');
+    setTimeout(() => showPage('page-profile'), 1000);
+  }
+
+  function doSubmitForm() {
+    showToast('✅ ส่งใบสมัครเรียบร้อยแล้ว');
+    setTimeout(() => showPage('page-history'), 1200);
+  }
+
+  function doForgotPassword() {
+    const email = document.getElementById('forgot-email').value.trim();
+    if (!email) {
+      showToast('⚠️ กรุณากรอกอีเมลก่อน');
+      return;
+    }
+    document.getElementById('modal-email').textContent = email;
+    const overlay = document.getElementById('modal-overlay');
+    const box = document.getElementById('modal-box');
+    overlay.style.display = 'flex';
+    setTimeout(() => { box.style.transform = 'scale(1)'; box.style.opacity = '1'; }, 20);
+  }
+
+  function closeModalAndGoLogin() {
+    const overlay = document.getElementById('modal-overlay');
+    const box = document.getElementById('modal-box');
+    box.style.transform = 'scale(0.9)';
+    box.style.opacity = '0';
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      document.getElementById('forgot-email').value = '';
+      showPage('page-login');
+    }, 220);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModalAndGoLogin();
+  });
+
+  
+  document.querySelectorAll('.page-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      if (this.textContent === '‹' || this.textContent === '›' || this.textContent === '…') return;
+      this.closest('.pagination').querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
